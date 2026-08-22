@@ -1,8 +1,8 @@
 # Dayflow backend architecture
 
 Dayflow uses Odoo 17 as its business system of record. The current foundation
-contains one custom addon, `dayflow_hr`, and deliberately depends only on
-Odoo's `base` and `hr` addons.
+contains one custom addon, `dayflow_hr`, and depends on Odoo's `base`, `hr`,
+and `hr_attendance` addons.
 
 ## Runtime
 
@@ -13,8 +13,8 @@ The development stack consists of:
 - PostgreSQL 15, using a named Docker volume for database data.
 - A named Odoo volume for filestore and runtime data.
 
-No attendance, time-off, payroll, frontend, or AI modules are part of this
-foundation.
+No duplicate attendance model, time-off workflow, payroll, frontend, or AI
+module is part of this foundation.
 
 ## Identity model
 
@@ -61,6 +61,18 @@ accidentally broaden access if duplicated incorrectly.
 A narrow server-side user-profile write path permits employees to update only
 their own phone, private address, and image while HR retains all other employee
 fields.
+
+## Attendance boundary
+
+`hr.attendance` remains the attendance system of record. Authenticated
+employees use explicit methods on their own `res.users` profile to check in,
+check out, and retrieve daily or weekly summaries. The methods resolve only the
+linked current-company employee and generate transition timestamps on the
+server. Native attendance ACLs retain direct employee access as read-only.
+
+Attendance officers and managers use the groups and record rules supplied by
+`hr_attendance`. Leave status is an integration hook only; leave workflows are
+deferred to the future leave feature.
 
 System administrators remain a separate Odoo concern. HR users should receive
 `hr.group_hr_user` or `hr.group_hr_manager`; they should not receive

@@ -8,12 +8,16 @@
             * hr.group_hr_user grants HR officers private employee management.
             * hr.group_hr_manager grants HR configuration administration and
               implies hr.group_hr_user.
+            * hr_attendance supplies own-record reading plus its separate
+              attendance officer and manager permissions.
 
             The hr addon already limits ordinary employees to
             hr.employee.public and their own res.users-backed profile. Adding a
             second rule here would risk broadening access through Odoo's
             additive group-rule semantics or conflicting with multi-company
-            rules.
+            rules. Attendance keeps the same native-rule approach; Dayflow's
+            self-service transition methods enforce ownership before narrowly
+            scoped writes.
         -->
     </data>
 </odoo>
