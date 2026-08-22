@@ -10,6 +10,8 @@
               implies hr.group_hr_user.
             * hr_attendance supplies own-record reading plus its separate
               attendance officer and manager permissions.
+            * hr_holidays supplies own-request and Time Off officer/manager
+              permissions for native leave records.
 
             The hr addon already limits ordinary employees to
             hr.employee.public and their own res.users-backed profile. Adding a
@@ -17,7 +19,8 @@
             additive group-rule semantics or conflicting with multi-company
             rules. Attendance keeps the same native-rule approach; Dayflow's
             self-service transition methods enforce ownership before narrowly
-            scoped writes.
+            scoped writes. Leave keeps native rules and adds server-side
+            ownership plus no-self-approval checks in model logic.
         -->
     </data>
 </odoo>
