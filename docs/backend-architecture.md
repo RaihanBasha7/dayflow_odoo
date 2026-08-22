@@ -26,8 +26,10 @@ An employee is linked to a user through the native `hr.employee.user_id`
 relationship. Odoo exposes the current-company employee as
 `res.users.employee_id`.
 
-The only Dayflow field is `res.users.dayflow_role`, a non-stored, read-only
-value derived from native group membership:
+Dayflow adds a unique `hr.employee.dayflow_employee_id` for stable integration
+references. It is surfaced read-only on the linked user's own profile. The
+`res.users.dayflow_role` field remains a non-stored, read-only value derived
+from native group membership:
 
 | Dayflow role | Native Odoo group |
 | --- | --- |
@@ -55,6 +57,10 @@ Odoo's global employee multi-company rule remains active for HR users. The
 module does not create an additional employee group, ACL, or record rule:
 native Odoo already provides the intended split, and additive group rules can
 accidentally broaden access if duplicated incorrectly.
+
+A narrow server-side user-profile write path permits employees to update only
+their own phone, private address, and image while HR retains all other employee
+fields.
 
 System administrators remain a separate Odoo concern. HR users should receive
 `hr.group_hr_user` or `hr.group_hr_manager`; they should not receive

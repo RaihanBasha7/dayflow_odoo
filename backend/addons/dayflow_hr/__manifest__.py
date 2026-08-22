@@ -1,7 +1,7 @@
 {
     "name": "Dayflow HR Foundation",
-    "summary": "Native Odoo authentication and HR authorization foundation for Dayflow",
-    "version": "17.0.1.0.0",
+    "summary": "Native Odoo authentication and employee profiles for Dayflow",
+    "version": "17.0.2.0.0",
     "category": "Human Resources/Employees",
     "author": "Dayflow",
     "license": "LGPL-3",

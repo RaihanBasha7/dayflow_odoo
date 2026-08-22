@@ -1,1 +1,2 @@
 from . import test_auth_security
+from . import test_employee_profile
