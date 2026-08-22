@@ -12,6 +12,10 @@
               attendance officer and manager permissions.
             * hr_holidays supplies own-request and Time Off officer/manager
               permissions for native leave records.
+            * hr_contract supplies contract read/write access only to its
+              Employee Manager and Administrator groups. Dayflow payroll
+              administration requires both native HR Officer and Contract
+              Administrator groups.
 
             The hr addon already limits ordinary employees to
             hr.employee.public and their own res.users-backed profile. Adding a
@@ -20,7 +24,9 @@
             rules. Attendance keeps the same native-rule approach; Dayflow's
             self-service transition methods enforce ownership before narrowly
             scoped writes. Leave keeps native rules and adds server-side
-            ownership plus no-self-approval checks in model logic.
+            ownership plus no-self-approval checks in model logic. Payroll
+            self-service exposes a fixed allowlist through res.users and never
+            grants employees direct hr.contract access.
         -->
     </data>
 </odoo>
