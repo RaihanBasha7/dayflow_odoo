@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+        <!--
+            Dayflow intentionally uses Odoo's native groups and record rules:
+
+            * base.group_user identifies an authenticated internal employee.
+            * hr.group_hr_user grants HR officers private employee management.
+            * hr.group_hr_manager grants HR configuration administration and
+              implies hr.group_hr_user.
+
+            The hr addon already limits ordinary employees to
+            hr.employee.public and their own res.users-backed profile. Adding a
+            second rule here would risk broadening access through Odoo's
+            additive group-rule semantics or conflicting with multi-company
+            rules.
+        -->
+    </data>
+</odoo>

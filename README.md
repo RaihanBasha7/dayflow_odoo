@@ -1,99 +1,91 @@
-# Dayflow – Human Resource Management System
+# Dayflow - Human Resource Management System
 
-A modern, scalable HRMS built for production-oriented hackathon development.
+Dayflow is an Odoo-integrated HRMS. Odoo 17 is the backend business system of
+record; the current implementation contains only the backend foundation and
+native authentication/authorization layer.
 
-## Tech Stack
+## Current scope
 
-- **Backend**: Odoo 17 (Python)
-- **Frontend**: React + TypeScript (Vite)
-- **Database**: PostgreSQL
-- **Containerization**: Docker + Docker Compose
+- Odoo 17 and PostgreSQL 15 development containers
+- Custom `dayflow_hr` addon
+- Native Odoo users, passwords, and sessions
+- Native Employee versus HR/Admin access boundaries
+- Focused Odoo authorization tests
 
-## Project Structure
+Attendance, leave, payroll, frontend, and AI functionality are not included in
+this branch.
 
-```
-dayflow_odoo/
-├── backend/          # Odoo modules & customizations
-├── frontend/         # React/TypeScript web client
-├── docs/             # Architecture, API, and setup docs
-├── tests/            # Unit, integration, and e2e tests
-├── .github/          # CI/CD workflows
-├── docker-compose.yml
-├── .gitignore
-├── README.md
-├── LICENSE
-└── .env.example
-```
+## Prerequisites
 
-## Getting Started
+- Git
+- Docker with Docker Compose v2
+
+## Start the development environment
+
+Copy the environment template:
 
 ```bash
-# Copy environment template
 cp .env.example .env
-
-# Start all services
-docker-compose up -d
-
-# Access points:
-# - Frontend: http://localhost:5173
-# - Backend (Odoo): http://localhost:8069
-# - Database: localhost:5432
 ```
 
-## Git Workflow
+The values in `.env.example` are local-development defaults. Change all
+passwords for any shared or deployed environment.
 
-### Branch Strategy
+Start PostgreSQL, initialize the configured `dayflow` database, and install the
+addon:
 
-- **`main`** – Single stable branch, always submission-ready
-- **`feature/*`** – Temporary branches for all work (features, fixes, refactors)
+```bash
+docker compose up -d db
+docker compose run --rm odoo --database=dayflow --init=dayflow_hr --without-demo=all --stop-after-init
+docker compose up -d odoo
+```
 
-### Process
+If `DB_NAME` is changed, replace `dayflow` in the initialization command with
+that value. Odoo is then available at <http://localhost:8069> by default.
+
+To stop the containers without deleting database or filestore data:
+
+```bash
+docker compose down
+```
+
+## Run authentication tests
+
+Stop the long-running Odoo service before running database tests, then update
+the addon with its test tag enabled:
+
+```bash
+docker compose stop odoo
+docker compose run --rm odoo --database=dayflow --update=dayflow_hr --test-enable --test-tags=dayflow_auth --stop-after-init
+docker compose up -d odoo
+```
+
+## Repository structure
 
 ```text
-feature/* → test locally → commit → push → PR → review → merge → main
+backend/
+  addons/dayflow_hr/    Odoo foundation addon and tests
+  config/odoo.conf      Non-secret Odoo development configuration
+docs/
+  api/                  Frontend/backend integration documentation
+docker-compose.yml      Odoo and PostgreSQL development services
 ```
 
-### Rules
+See [backend architecture](docs/backend-architecture.md) and
+[authentication integration](docs/api/authentication.md) for security and
+client integration details.
 
-1. **Never commit directly to `main`**
-2. Create a `feature/<short-description>` branch for every task
-3. Write tests for new functionality
-4. Run linting and tests before pushing
-5. Open a Pull Request for review
-6. Require at least one approval before merge
-7. Squash and merge to keep history clean
-8. Delete feature branch after merge
+## Git workflow
 
-### Commit Messages
+All work belongs on `feature/*` branches and reaches `main` only through a
+reviewed pull request. Do not commit directly to `main`.
 
-Follow Conventional Commits:
+Commit messages follow Conventional Commits, for example:
 
-```
-feat: add employee onboarding module
-fix: resolve leave balance calculation
-docs: update API reference
-test: add unit tests for payroll
-refactor: simplify attendance service
-chore: update dependencies
-```
-
-### Example Workflow
-
-```bash
-# Start new work
-git checkout main
-git pull origin main
-git checkout -b feature/employee-onboarding
-
-# Develop, test, commit
-git add .
-git commit -m "feat: add employee onboarding wizard"
-
-# Push and create PR
-git push origin feature/employee-onboarding
-# Open PR on GitHub → review → squash merge → delete branch
+```text
+feat(auth): add native Odoo authentication foundation
 ```
 
 ## License
 
-MIT License – see [LICENSE](LICENSE) for details.
+MIT License - see [LICENSE](LICENSE).
